@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今日のおみくじ</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f9f9f9;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2c3e50; /* Darker color for visibility */
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1.2em;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .luck {
+            font-size: 2em;
+            color: #333;
+            margin-top: 20px;
+        }
+        .feedback {
+            font-size: 1.5em;
+            color: #666;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>今日のおみくじ</h1>
+        <button id="fortuneButton" onclick="getRandomLuckAndFeedback(); this.disabled=true;">おみくじを引いてみる</button>
+        <p class="luck" id="luck"></p>
+        <p class="feedback" id="feedback"></p>
+    </div>
+
+    <script>
+        const luckOptions = ['大吉', '中吉', '吉', '小吉', '末吉', '凶'];
+        const feedbackMessages = [
+            '青い小物を身につけてみて。',
+            '今日も笑顔を大切に。',
+            '新しいことに一歩踏み出そう。',
+            '朝の散歩で心を整えてみて。',
+            '感謝の気持ちを言葉にしてみよう。',
+            '赤いアイテムが心を明るくします。',
+            '身の回りを整えると気分が変わります。',
+            'ゆっくり深呼吸してみましょう。',
+            '好きな音楽で気分転換を。',
+            '丁寧な言葉遣いを意識してみて。',
+            '鏡の前で笑顔を作ってみよう。',
+            '新しい出会いを楽しんでみて。',
+            '動物と触れ合う時間を作ろう。',
+            '誰かに親切にしてみては？',
+            'お花を部屋に飾ってみて。',
+            '緑色の服や小物を選んでみよう。',
+            '新しい料理にトライしてみて。',
+            '本を読んで新しい発見を。',
+            'メモをとると良いことがあるかも。',
+            '水分補給をこまめにしよう。',
+            '大切な人に連絡してみて。',
+            '午前中にやることをすすめてみよう。',
+            '楽しかったことを思い出してみよう。',
+            '音楽でリラックスする時間を作ろう。',
+            '白いものを身につけてみては？',
+            '好きな香りを楽しんでみよう。',
+            '歩くことで新しいアイデアが生まれるかも。',
+            '迷ったときは自分の気持ちを大切に。',
+            '甘いものを少し楽しんでみて。',
+            'お財布の中を整理してみて。',
+            '黄色い小物を取り入れてみよう。',
+            'ゆったりお茶を淹れてみて。',
+            '新しい靴下で一日をスタート。',
+            '好きな色を取り入れてみて。',
+            '空を見上げてほっと一息。',
+            'コーヒーで気分を切り替えてみて。',
+            'お風呂でリラックスするのもおすすめ。',
+            'ありがとうを伝える瞬間を大事に。',
+            '軽く体を動かしてみよう。',
+            'いつもと違う道を通ってみよう。',
+            'スマイルを意識してみて。',
+            '風通しの良い場所で休憩しよう。',
+            '散歩ついでに写真を撮ってみて。',
+            '料理に新しい食材を取り入れてみよう。',
+            '感謝の気持ちを手紙やメッセージで。',
+            'オレンジ色を生活に取り入れてみて。',
+            'いつもと反対側を歩いてみよう。',
+            '本屋さんで気になる本を手に取ってみて。',
+            'いつもより少し早起きをしてみては？',
+            '自分らしさを大切にして過ごそう。'
+        ];
+
+        function getRandomLuckAndFeedback() {
+            const randomLuckIndex = Math.floor(Math.random() * luckOptions.length);
+            const randomFeedbackIndex = Math.floor(Math.random() * feedbackMessages.length);
+            document.getElementById('luck').innerText = "あなたの今日の運勢は: " + luckOptions[randomLuckIndex];
+            document.getElementById('feedback').innerText = feedbackMessages[randomFeedbackIndex];
+
+            // Disable the button for 100 minutes (6000000 milliseconds)
+            document.getElementById('fortuneButton').disabled = true;
+            setTimeout(() => {
+                document.getElementById('fortuneButton').disabled = false;
+            }, 6000000); // 100 minutes in milliseconds
+        }
+    </script>
+</body>
+</html>
